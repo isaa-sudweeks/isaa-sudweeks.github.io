@@ -1,4 +1,4 @@
-# isaacsudweeks.github.io
+# isaa-sudweeks.github.io
 
 Minimal GitHub Pages setup for publishing research notes from Markdown.
 
@@ -61,6 +61,6 @@ In the repo settings on GitHub:
 1. Open `Settings` -> `Pages`
 2. Set `Source` to `GitHub Actions`
 
-For a user site named `isaacsudweeks.github.io`, the published URL will be:
+The published portfolio is available at `https://isaa-sudweeks.github.io`.
 
-`https://isaacsudweeks.github.io`
+The former `Isaac-Sudweeks` project site redirects here.

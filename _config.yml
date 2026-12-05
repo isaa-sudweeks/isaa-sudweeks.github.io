@@ -1,7 +1,7 @@
 title: Isaac Sudweeks
 description: Researcher and engineer working across robotics, reinforcement learning, control, and simulation.
 author: Isaac Sudweeks
-url: "https://isaacsudweeks.github.io"
+url: "https://isaa-sudweeks.github.io"
 theme: minima
 markdown: kramdown
 permalink: /:categories/:title/
