@@ -1,213 +1,196 @@
-<!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
-  {%- include head.html -%}
-  <body>
-    {%- include header.html -%}
+---
+layout: default
+---
 
-    <main class="home-shell" aria-label="Content">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Researcher · Engineer · Builder</p>
-          <h1>I build intelligent systems that learn, move, and adapt.</h1>
-          <p class="hero-lede">
-            I’m Isaac Sudweeks. My work lives at the intersection of robotics,
-            reinforcement learning, control, and simulation.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="button button-quiet" href="{{ '/about/' | relative_url }}">More about me</a>
-          </div>
-        </div>
+<div class="portfolio-home">
+  <aside class="author-profile" aria-label="Profile">
+    <img class="author-photo" src="{{ '/assets/images/portrait.jpg' | relative_url }}" alt="Isaac Sudweeks">
+    <div class="author-details">
+      <h2>{{ site.title | escape }}</h2>
+      <p>Honors Mechanical Engineering Student</p>
+      <p>Brigham Young University<br>Provo, Utah</p>
+      <ul class="author-links">
+        <li><a href="mailto:isuds@byu.edu">Email</a></li>
+        <li><a href="https://github.com/isaa-sudweeks">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/Isaac-Sudweeks">LinkedIn</a></li>
+      </ul>
+    </div>
+  </aside>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="node node-one"></div>
-          <div class="node node-two"></div>
-          <div class="node node-three"></div>
-          <div class="node node-four"></div>
-          <div class="signal-card">
-            <span class="signal-label">CURRENT SIGNAL</span>
-            <span class="signal-value">LEARN → TEST → BUILD</span>
-          </div>
-        </div>
-      </section>
+  <div class="academic-home">
+    <header class="introduction" id="about">
+      <h1>About Me</h1>
+      <p>I’m an honors mechanical engineering student at Brigham Young University. My research interests include robot learning and control, graph-based representations and topology generalization, simulation-to-real transfer, and scientific computing.</p>
+      <p>I’m particularly interested in how the design of a robot shapes the control methods it needs, and how learning-based control can enable novel robotic systems to accomplish real-world tasks.</p>
+    </header>
 
-      <section class="focus-grid" aria-labelledby="focus-title">
-        <div class="section-intro">
-          <p class="section-index">01 / WORK</p>
-          <h2 id="focus-title">Problems I care about</h2>
-        </div>
-        <div class="focus-list">
-          <article class="focus-item">
-            <span class="focus-number">01</span>
-            <div>
-              <h3>Learning &amp; control</h3>
-              <p>Reinforcement learning methods for systems that have to make useful decisions in the physical world.</p>
-            </div>
-          </article>
-          <article class="focus-item">
-            <span class="focus-number">02</span>
-            <div>
-              <h3>Robotic systems</h3>
-              <p>Embodied intelligence, unusual robot morphologies, and the mechanics that make motion possible.</p>
-            </div>
-          </article>
-          <article class="focus-item">
-            <span class="focus-number">03</span>
-            <div>
-              <h3>Simulation as a tool</h3>
-              <p>Fast, differentiable, and scientifically grounded environments for asking better research questions.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="research-section" aria-labelledby="research-title">
-        <div class="section-intro">
-          <p class="section-index">02 / CURRENT RESEARCH</p>
-          <h2 id="research-title">What I’m investigating now</h2>
-        </div>
-        <div class="research-list">
-          <article class="research-item">
-            <p class="research-label">Robotics · Reinforcement learning</p>
-            <h3>Learning control across changing robot morphologies</h3>
-            <p>I’m developing graph-based reinforcement learning methods for shape-changing truss robots, with a focus on policies that can transfer across different structures instead of being tied to one fixed body.</p>
-          </article>
-          <article class="research-item">
-            <p class="research-label">Numerical relativity · Scientific computing</p>
-            <h3>Accelerator-native spacetime simulation with JAX</h3>
-            <p>I’m exploring how JAX can support fast, differentiable numerical-relativity research, combining modern accelerator hardware with the numerical methods used to model evolving spacetime.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-intro projects-heading">
-          <div>
-            <p class="section-index">03 / SELECTED PROJECTS</p>
-            <h2 id="projects-title">Things I’ve built</h2>
-          </div>
-          <p class="section-note">A selection of work across fluid mechanics, autonomous systems, scientific computing, instrumentation, and manufacturing.</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card project-featured">
-            <div class="project-image">
-              <img src="{{ '/assets/images/projects/river-wave.webp' | relative_url }}" alt="CAD model of a portable river wave machine" loading="lazy">
-              <span class="project-type">Personal project</span>
-              <span class="project-status">Under development</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">01 / FLUID MECHANICS</p>
-              <h3>Portable River-Wave Generator</h3>
-              <p>Developed and validated the proof of concept for a portable structure that forms a surfable standing wave in a river. The design translates open-channel flow principles into a deployable geometry and establishes the foundation for full-scale testing.</p>
-              <ul class="project-tags" aria-label="Project disciplines">
-                <li>Fluid mechanics</li>
-                <li>CAD</li>
-                <li>Prototyping</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image">
-              <img src="{{ '/assets/images/projects/slam-robot.webp' | relative_url }}" alt="Tracked autonomous robot equipped with depth cameras" loading="lazy">
-              <span class="project-type">Personal project</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">02 / ROBOTICS</p>
-              <h3>Autonomous SLAM Rover</h3>
-              <p>Designed and built a tracked robot that maps and navigates unfamiliar environments autonomously, combining real-time depth sensing, localization, motion control, and onboard computation.</p>
-              <ul class="project-tags" aria-label="Project technologies">
-                <li>ROS</li>
-                <li>SLAM</li>
-                <li>Jetson</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image project-image-contain">
-              <img src="{{ '/assets/images/projects/isopleths.webp' | relative_url }}" alt="Isopleth visualization of ozone concentration by pollutant levels" loading="lazy">
-              <span class="project-type">Research</span>
-              <span class="project-status">Under review</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">03 / DATA &amp; ML</p>
-              <h3>Atmospheric Response Modeling</h3>
-              <p>Created a statistical and machine-learning workflow that transforms large experimental chemistry datasets into interpretable pollutant-response surfaces, helping reveal how precursor concentrations affect ozone formation.</p>
-              <ul class="project-tags" aria-label="Project technologies">
-                <li>Machine learning</li>
-                <li>Statistics</li>
-                <li>Visualization</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image">
-              <img src="{{ '/assets/images/projects/chemistry-testing-box-upright.webp' | relative_url }}" alt="Atmospheric chemistry testing system with sensors, tubing, and control electronics" loading="lazy">
-              <span class="project-type">Instrumentation</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">04 / MECHATRONICS</p>
-              <h3>Automated Atmospheric Testbed</h3>
-              <p>Engineered and validated an automated instrument for continuously measuring atmospheric compounds. The system integrates sensors, fluid routing, solenoid control, data acquisition, power electronics, and a live operator interface.</p>
-              <ul class="project-tags" aria-label="Project technologies">
-                <li>Sensors</li>
-                <li>DAQ</li>
-                <li>GUI</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image">
-              <img src="{{ '/assets/images/projects/webbing-counter-upright.webp' | relative_url }}" alt="Automated industrial webbing measurement and dispensing machine" loading="lazy">
-              <span class="project-type">Industrial automation</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">05 / AUTOMATION</p>
-              <h3>Automated Webbing Dispenser</h3>
-              <p>Built a production machine that measures and dispenses precise lengths of webbing automatically, replacing a manual workflow with encoder feedback, embedded control, serial communication, and AC motor actuation.</p>
-              <ul class="project-tags" aria-label="Project technologies">
-                <li>Raspberry Pi</li>
-                <li>Encoders</li>
-                <li>Motor control</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-image">
-              <img src="{{ '/assets/images/projects/pipsqueak-engine-upright.webp' | relative_url }}" alt="Small machined air-driven engine assembly" loading="lazy">
-              <span class="project-type">Manufacturing</span>
-            </div>
-            <div class="project-copy">
-              <p class="project-index">06 / DESIGN &amp; BUILD</p>
-              <h3>Air-Powered Pipsqueak Engine</h3>
-              <p>Designed and manufactured a working compressed-air engine across five production methods, adapting individual components for milling, turning, casting, powder metallurgy, and additive manufacturing.</p>
-              <ul class="project-tags" aria-label="Project processes">
-                <li>Machining</li>
-                <li>DFM</li>
-                <li>3D printing</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="contact-strip">
-        <p class="section-index">04 / CONNECT</p>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Current Research</h2>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/truss-hardware.jpg' | relative_url }}" alt="Physical isoperimetric truss robot during a hardware rollout" loading="lazy">
         <div>
-          <h2>Interested in similar problems?</h2>
-          <p>Take a look at what I’m building or get in touch through GitHub.</p>
+          <h3>Learning Control Across Changing Robot Morphologies</h3>
+          <p>I develop graph-based reinforcement learning methods for generalized locomotion across isoperimetric truss robot topologies. My work also includes procedural MuJoCo model generation, GPU-accelerated simulation, and learned-policy deployment on hardware.</p>
         </div>
-        <a class="button button-primary" href="https://github.com/isaa-sudweeks">Find me on GitHub <span aria-hidden="true">↗</span></a>
-      </section>
-    </main>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/numerical-relativity.png' | relative_url }}" alt="Predicted and reference linearized-gravity fields with error maps over time" loading="lazy">
+        <div>
+          <h3>Accelerator-Native Numerical Relativity</h3>
+          <p>I develop GPU-accelerated numerical emulation schemes for numerical relativity simulations and study numerical accuracy and performance using accelerator-based scientific computing.</p>
+        </div>
+      </article>
+    </section>
 
-    {%- include footer.html -%}
-  </body>
-</html>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <h3 class="publication-group" id="published-title">Published Work</h3>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/dust-emissions.png' | relative_url }}" alt="Published Figure 6 comparing modeled peak dust emissions across four cases" loading="lazy">
+        <div>
+          <h3>Dust Emission Predictions in a Semi-Arid Region with Improved Characterization of Vegetation and Salt Crust Coverage</h3>
+          <p>T. R. Hosler, B. R. Adams, <strong>I. J. Sudweeks</strong>, M. H. Radwin, H. Foroutan</p>
+          <p class="entry-meta"><em>Aeolian Research</em>, Vol. 77, 101071, 2026 · <a href="https://doi.org/10.1016/j.aeolia.2026.101071">Paper</a> · Thumbnail from Figure 6</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/membrane.png' | relative_url }}" alt="Circular membrane radial displacement profiles at four time steps" loading="lazy">
+        <div>
+          <h3>Wave Cancellation on a Circular Membrane: Solving for Time-Dependent Boundary Motion Using Hankel-Mode Decomposition</h3>
+          <p><strong>I. Sudweeks</strong>, N. Houtz</p>
+          <p class="entry-meta">BYU ME 505 course publication, 2025</p>
+        </div>
+      </article>
+
+      <h3 class="publication-group" id="review-title">Manuscripts Under Review</h3>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/isopleths.webp' | relative_url }}" alt="Isopleth visualization of ozone concentration by pollutant levels" loading="lazy">
+        <div>
+          <h3>An Observational Framework for Constructing Ozone Isopleths from Long-Term Monitoring Data: Demonstration in Salt Lake City, Utah</h3>
+          <p>C. Flowerday, <strong>I. Sudweeks</strong>, G. Snow, B. Adams, J. Hansen</p>
+          <p class="entry-meta">Submitted to <em>ACS Environmental Au</em></p>
+        </div>
+      </article>
+
+      <h3 class="publication-group" id="preparation-title">Manuscripts in Preparation</h3>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/truss-configurations.png' | relative_url }}" alt="Simulated truss configurations with different node counts and tube layouts" loading="lazy">
+        <div>
+          <h3>Generalizable Graph Policies for Isoperimetric Truss Robot Locomotion</h3>
+          <p><strong>I. Sudweeks</strong>, S. Stowel, N. Usevitch</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/research/leighton-ratio.png' | relative_url }}" alt="Leighton-ratio distributions for two time windows in atmospheric analysis" loading="lazy">
+        <div>
+          <h3>An Observational Framework for Diagnosing NO–NO₂–O₃ Photostationary-State Departures Using Regulatory Monitoring Networks: Application to Salt Lake Valley, Utah</h3>
+          <p>C. E. Flowerday, <strong>I. Sudweeks</strong>, J. C. Hansen</p>
+        </div>
+      </article>
+
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Engineering Projects</h2>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/solar-drone.jpg' | relative_url }}" alt="Simulated X650 drone with deployed solar array in PX4 software-in-the-loop testing" loading="lazy">
+        <div>
+          <h3>Parasitic Energy Harvesting Drone</h3>
+          <p class="entry-meta">2026–Present · Technical Lead, BYU Capstone, U.S. Air Force Research Laboratory</p>
+          <p>Led technical development of a digital twin with a drone simulator, CAD-derived payload models, and models for evaluating onboard energy-harvesting concepts, including thermoelectric generation, solar, wind, and inductive charging. Demonstrated solar payload deployment and stowage using QGroundControl in PX4 software-in-the-loop simulation.</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/slam-robot.webp' | relative_url }}" alt="Tracked autonomous robot equipped with depth cameras" loading="lazy">
+        <div>
+          <h3>Mobile Robot for Doorknob Disinfection</h3>
+          <p class="project-status">2020–2021 · Student Innovator of the Year project funding</p>
+          <p>Designed and built a tracked Jetson Nano robot using ROS-based SLAM for indoor navigation and locating and approaching doorknobs for a proposed disinfection application. Debugged networking and ROS node communication to bring up the navigation stack on hardware.</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/river-wave.webp' | relative_url }}" alt="CAD model of a portable river wave machine" loading="lazy">
+        <div>
+          <h3>Portable River-Wave Generator</h3>
+          <p class="project-status">Under development</p>
+          <p>Developed and validated the proof of concept for a portable structure that forms a surfable standing wave in a river. The design translates open-channel flow principles into a deployable geometry and establishes the foundation for full-scale testing.</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/chemistry-testing-box-upright.webp' | relative_url }}" alt="Atmospheric chemistry testing system with sensors, tubing, and control electronics" loading="lazy">
+        <div>
+          <h3>Automated Atmospheric Testbed</h3>
+          <p>Engineered and validated an automated instrument for continuously measuring atmospheric compounds. The system integrates sensors, fluid routing, solenoid control, data acquisition, power electronics, and a live operator interface.</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/webbing-counter-upright.webp' | relative_url }}" alt="Automated industrial webbing measurement and dispensing machine" loading="lazy">
+        <div>
+          <h3>Automated Webbing Dispenser</h3>
+          <p>Engineered a sensor-controlled cut-to-length webbing dispenser at Latham Pool Products, integrating encoder feedback, embedded control, serial communication, and AC motor actuation. The machine doubled production throughput and reduced manual intervention.</p>
+        </div>
+      </article>
+      <article class="project-entry">
+        <img src="{{ '/assets/images/projects/pipsqueak-engine-upright.webp' | relative_url }}" alt="Small machined air-driven engine assembly" loading="lazy">
+        <div>
+          <h3>Air-Powered Pipsqueak Engine</h3>
+          <p>Designed and manufactured a working compressed-air engine across five production methods, adapting individual components for milling, turning, casting, powder metallurgy, and additive manufacturing.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="presentations" aria-labelledby="presentations-title">
+      <h2 id="presentations-title">Presentations</h2>
+      <article class="research-entry">
+        <h3>Numerical Emulation Techniques for Numerical Relativity Simulation: Speeding up Simulation through GPU Use</h3>
+        <p><strong>I. Sudweeks</strong></p>
+        <p class="entry-meta">Talk · BYU Student Research Conference, 2026</p>
+      </article>
+      <article class="research-entry">
+        <h3>Dust in a Changing Climate: From Small-Scale Insights to Large-Scale Understanding</h3>
+        <p>T. Hosler, B. Adams, <strong>I. Sudweeks</strong></p>
+        <p class="entry-meta">Poster · AGU Fall Meeting, Washington, D.C., 2024</p>
+      </article>
+      <article class="research-entry">
+        <h3>Use of Data Processing and Statistical Methods to Understand Large Sets of Experimental Chemistry Data</h3>
+        <p><strong>I. Sudweeks</strong></p>
+        <p class="entry-meta">Poster · Utah Conference on Undergraduate Research, 2024</p>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <article class="research-entry">
+        <h3>Brigham Young University</h3>
+        <p>B.S. in Mechanical Engineering, Honors Program</p>
+        <p class="entry-meta">Expected May 2027</p>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Engineering Experience</h2>
+      <article class="research-entry">
+        <h3>Technical Lead, BYU Capstone</h3>
+        <p class="entry-meta">U.S. Air Force Research Laboratory · 2026–Present</p>
+        <p>Lead technical development of a parasitic energy-harvesting drone, including its digital twin and simulation of onboard charging concepts.</p>
+      </article>
+      <article class="research-entry">
+        <h3>Engineering Intern, Latham Pool Products</h3>
+        <p class="entry-meta">2024–2025</p>
+        <p>Engineered a webbing dispenser that doubled production throughput, designed a multipurpose test fixture, and optimized cut lengths to reduce material waste, generating over $500,000 in annual savings.</p>
+      </article>
+    </section>
+
+    <section id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title">Awards &amp; Leadership</h2>
+      <ul class="academic-list">
+        <li>President, BYU ASME Student Chapter (2025–Present)</li>
+        <li>Tau Beta Pi, Engineering Honor Society (2026)</li>
+        <li>Student Innovator of the Year project funding (2020, 2023, 2026)</li>
+        <li>Richard T. Peery Scholarship (2026–2027)</li>
+        <li>Brigham Young Scholarship (2025–2026)</li>
+        <li>BYU Engineering Dean’s List (2024, 2025, 2026)</li>
+      </ul>
+    </section>
+  </div>
+</div>

@@ -1,19 +1,17 @@
 ---
-layout: page
-title: About
+layout: null
 permalink: /about/
 ---
-
-I’m Isaac Sudweeks, a researcher and engineer interested in intelligent systems that have to interact with the real world.
-
-My work sits at the intersection of reinforcement learning, robotics, control, and simulation. I’m especially drawn to questions where the software and the mechanics cannot be separated: how a robot’s structure shapes what it can learn, how simulation changes the experiments we can run, and how learning-based methods can become more useful on physical systems.
-
-## Areas I keep returning to
-
-- reinforcement learning and model-based control
-- unusual robot morphologies and embodied intelligence
-- differentiable and accelerated simulation
-- scientific machine learning
-- tools that make research more reproducible
-
-You can follow the work and see current projects on [GitHub](https://github.com/isaa-sudweeks).
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url={{ '/#about' | relative_url }}">
+  <link rel="canonical" href="{{ '/#about' | absolute_url }}">
+  <title>About Isaac Sudweeks</title>
+</head>
+<body>
+  <p><a href="{{ '/#about' | relative_url }}">About Isaac Sudweeks</a></p>
+</body>
+</html>

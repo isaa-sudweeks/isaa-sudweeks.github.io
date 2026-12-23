@@ -1,4 +1,5 @@
 ---
+published: false
 layout: post
 title: SAC (Static temperature)
 date: 2026-04-21
